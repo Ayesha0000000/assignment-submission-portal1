@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Assignment Submission Portal</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:820px;margin:30px auto;padding:0 16px;color:#222}
+h1{color:#1f4e79}form{display:grid;gap:10px;background:#f4f7fb;padding:18px;border-radius:8px}
+input{padding:8px;border:1px solid #bbb;border-radius:4px}button{padding:10px;background:#1f4e79;color:#fff;border:0;border-radius:4px;cursor:pointer}
+.err{background:#fde8e8;color:#a30000;padding:10px;border-radius:4px}.ok{background:#e6f6e6;color:#1a6b1a;padding:10px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #ccc;padding:6px;text-align:left;font-size:14px}th{background:#1f4e79;color:#fff}
+</style></head><body>
+<h1>Assignment Submission Portal</h1>
+{% with msgs = get_flashed_messages() %}{% for m in msgs %}<p class="ok">{{ m }}</p>{% endfor %}{% endwith %}
+{% if errors %}<div class="err"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" novalidate>
+  <label>Student name <input name="student_name" value="{{ form.get('student_name','') }}"></label>
+  <label>Registration number <input name="registration_no" placeholder="FA23-BSE-032" value="{{ form.get('registration_no','') }}"></label>
+  <label>Assignment title <input name="assignment_title" value="{{ form.get('assignment_title','') }}"></label>
+  <label>Submission URL <input name="submission_url" placeholder="https://github.com/user/repo" value="{{ form.get('submission_url','') }}"></label>
+  <button type="submit">Submit</button>
+</form>
+<h2>Saved submissions</h2>
+<table><tr><th>Name</th><th>Reg. No</th><th>Title</th><th>URL</th><th>Time</th></tr>
+{% for s in submissions %}<tr><td>{{ s.student_name }}</td><td>{{ s.registration_no }}</td><td>{{ s.assignment_title }}</td><td>{{ s.submission_url }}</td><td>{{ s.submitted_at }}</td></tr>
+{% else %}<tr><td colspan="5">No submissions yet.</td></tr>{% endfor %}</table>
+</body></html>
